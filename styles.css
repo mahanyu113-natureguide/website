@@ -179,15 +179,41 @@ output {display:block; margin-top:20px; font-weight:650}
 .vista {object-position:55% 40%; z-index:-3; animation:breathe 32s ease-in-out infinite alternate}
 .mist {z-index:-2; background:radial-gradient(ellipse 42% 8% at 20% 62%,#ffe8ba66,transparent),radial-gradient(ellipse 28% 5% at 74% 44%,#fff5,transparent); animation:drift 22s ease-in-out infinite alternate}
 .hero::before {content:""; z-index:-1; background:linear-gradient(#041e2bb8, #11272652 30%, #091d18a1 68%, #0318117a)}
-.birds {position:absolute; width:clamp(100px,12vw,200px); height:auto; left:12%; top:26%; stroke:none; fill:#152820; animation:glide 36s linear infinite; z-index:-1}
-.birds use {transform-box:fill-box; transform-origin:center; animation:flap 1.7s ease-in-out infinite}
-.birds use:nth-child(odd) {animation-delay:-.7s}
-.birds use:last-child {animation-delay:-1.25s}
+/* Keep the light source in the bright, open sky to the left of the ridge. */
+.evening {
+  position:absolute; z-index:-1; pointer-events:none; left:11%; top:27%;
+  width:max(90vw,860px); aspect-ratio:1; transform:translate(-50%,-50%);
+  background:radial-gradient(circle, #fffbe8 0%, #fff4bf 1%, #ffdf86c9 1.65%,
+    #ffc26985 4.5%, #ffac544d 11%, #ff944327 22%, transparent 42%);
+  animation:afterglow 12s ease-in-out infinite alternate;
+}
+.rays {
+  position:absolute; inset:0;
+  background:conic-gradient(from 90deg,
+    transparent 0deg, #ffdb8d61 7deg, transparent 10deg,
+    #ffdb8d40 14deg, transparent 19deg, transparent 28deg,
+    #ffd58375 34deg, #ffe5ad14 39deg, #ffd48352 43deg, transparent 50deg,
+    transparent 62deg, #ffd68f59 68deg, transparent 78deg,
+    #ffdc9145 96deg, transparent 106deg, #ffe39755 122deg, transparent 135deg);
+  mask-image:radial-gradient(closest-side, #000 5%, transparent 84%);
+  animation:shafts 23s ease-in-out infinite alternate;
+}
+@keyframes afterglow {from{opacity:.74} to{opacity:1}}
+@keyframes shafts {from{transform:rotate(-6deg); opacity:.5} to{transform:rotate(9deg); opacity:.9}}
+.birds {
+  position:absolute; width:clamp(130px,15vw,260px); height:auto;
+  left:50%; top:16px; pointer-events:none; fill:#192725; stroke:none;
+  opacity:.86; animation:glide 41s linear -9s infinite;
+}
 @keyframes breathe {to{transform:scale(1.055)}}
 @keyframes drift {from{transform:translateX(-20%);opacity:.5}to{transform:translateX(15%)}}
-@keyframes glide {0%{transform:translate(-10vw,1vh);opacity:0}10%,72%{opacity:.83}90%,100%{transform:translate(78vw,-11vh);opacity:0}}
-@keyframes flap {0%,60%,100%{transform:scaleY(1)}78%{transform:scaleY(-.55)}}
-.intro {margin:auto; padding:44px 0 124px; text-align:center; text-shadow:0 2px 20px #02191080}
+/* Start and end completely outside the frame, including on narrow screens. */
+@keyframes glide {
+  from {transform:translate(calc(-50vw - 110%),-35%)}
+  45% {transform:translate(calc(-5vw - 56%),-75%)}
+  to {transform:translate(calc(50vw + 10%),-48%)}
+}
+.intro {position:relative; margin:auto; padding:44px 0 124px; text-align:center; text-shadow:0 2px 20px #02191080}
 .intro .eyebrow {justify-content:center; letter-spacing:.22em; color:white}
 .intro .eyebrow::after {content:""; width:38px; height:1px; background:currentColor}
 h1 {font-size:clamp(58px,7.3vw,132px); margin:18px auto 22px; font-weight:520}
@@ -249,7 +275,8 @@ footer .section {padding-bottom:94px}
   .intro .eyebrow {font-size:11px}
   h1 {font-size:clamp(49px,12vw,72px); margin:19px auto; line-height:.97}
   h1 em {display:block}
-  .birds {top:18%; width:90px}
+  .birds {width:118px; top:22px; animation-duration:27s; animation-delay:-8s}
+  .evening {left:10%; top:28%; width:680px}
   .bio {margin-top:-55px; padding-bottom:44px}
   .bio img {width:110px; height:110px; border-width:4px}
   .bio p {text-align:left; line-height:1.7}

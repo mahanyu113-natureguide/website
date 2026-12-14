@@ -146,12 +146,54 @@
     }
     frame = requestAnimationFrame(tick);
   }
+  // The head and tail never scale or invert. Bend the outer feathers more
+  // than the shoulder, and let each bird coast between bursts of wingbeats.
+  const header = document.querySelector('.hero');
+  const birds = [...header.querySelectorAll('.birds g')].map(group => {
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    group.append(path);
+    return path;
+  });
+  let skyVisible = false, flightFrame, flightTime = 0, lastFlight;
+  function drawBirds(t) {
+    birds.forEach((bird, i) => {
+      const phase = t * (8.3 + i * .42) + i * 2.7;
+      const effort = (.5 + .5 * cos(t * 1.48 + i * 1.95)) ** 2;
+      const tip = -4 + effort * (3 + 9 * sin(phase));
+      const wrist = -3 + effort * (1 + 4 * sin(phase + .58));
+      const span = 15 - effort * (1.3 + 1.3 * sin(phase));
+      const lift = 2.1 * sin(t * .93 + i * 1.5) - .55 * sin(phase) * effort;
+      bird.setAttribute('transform', 'translate(0 ' + lift + ')');
+      bird.setAttribute('d', `M -2 0 Q -8 ${wrist - 2} ${-span} ${tip}
+        Q -9 ${wrist + 1} -2 2 L -4 3 L 1 2.5
+        Q 7 ${wrist + 1} ${span} ${tip - 1} Q 8 ${wrist - 2} 2 0
+        Q 1 -2 0 -1 Z`);
+    });
+  }
+  function fly(now) {
+    flightTime += Math.min(.05, (now - (lastFlight ?? now)) / 1000);
+    lastFlight = now;
+    drawBirds(flightTime);
+    flightFrame = requestAnimationFrame(fly);
+  }
+  function syncFlight() {
+    cancelAnimationFrame(flightFrame);
+    lastFlight = undefined;
+    header.classList.toggle('paused', paused || !skyVisible);
+    if (!paused && skyVisible) flightFrame = requestAnimationFrame(fly);
+  }
+  drawBirds(0);
+  new IntersectionObserver(([entry]) => {
+    skyVisible = entry.isIntersecting;
+    syncFlight();
+  }).observe(header);
+
   function sync() {
     cancelAnimationFrame(frame);
     hero.classList.toggle('paused', paused || !visible);
     const label = paused ? 'Play motion' : 'Pause motion';
-    document.querySelector('.hero').classList.toggle('paused', paused);
-    for (const section of [hero, document.querySelector('.hero')]) section.classList.toggle('playing', !paused);
+    syncFlight();
+    for (const section of [hero, header]) section.classList.toggle('playing', !paused);
     controls.forEach(control => {
       control.title = label;
       control.setAttribute('aria-label', label);
