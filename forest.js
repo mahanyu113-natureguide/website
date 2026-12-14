@@ -1,9 +1,9 @@
 // Draw in the illustration's native coordinates, independently of its CSS size.
 (() => {
-  const hero = document.querySelector('.hero');
+  const hero = document.querySelector('.forest');
   const canvas = hero.querySelector('canvas');
   const ctx = canvas.getContext('2d');
-  const control = document.querySelector('#motion');
+  const controls = document.querySelectorAll('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const {sin, cos, PI} = Math;
   const eye = {x:1230.5, y:417};
@@ -150,12 +150,16 @@
     cancelAnimationFrame(frame);
     hero.classList.toggle('paused', paused || !visible);
     const label = paused ? 'Play motion' : 'Pause motion';
-    control.title = label;
-    control.setAttribute('aria-label', label);
-    control.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+    document.querySelector('.hero').classList.toggle('paused', paused);
+    for (const section of [hero, document.querySelector('.hero')]) section.classList.toggle('playing', !paused);
+    controls.forEach(control => {
+      control.title = label;
+      control.setAttribute('aria-label', label);
+      control.querySelector('use').setAttribute('href', paused ? '#play' : '#pause');
+    });
     if (!paused && visible) frame = requestAnimationFrame(tick);
   }
-  control.onclick = () => { paused = !paused; sync(); };
+  controls.forEach(control => control.onclick = () => { paused = !paused; sync(); });
   reduced.onchange = e => { paused = e.matches; sync(); };
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(hero);
   new ResizeObserver(resize).observe(canvas);

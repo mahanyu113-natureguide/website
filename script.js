@@ -22,22 +22,13 @@ document.addEventListener('keydown', event => {
 matchMedia('(min-width:1001px)').onchange = () => setMenu(false);
 
 const tours = all('.tour');
-const more = $('#more');
 const filters = all('.filters button');
-function filterTours(selected, expanded = false) {
-  filters.forEach(filter => filter.setAttribute('aria-pressed', String(selected === filter)));
-  const showAll = selected === filters[0];
-  tours.forEach((tour, index) => {
-    tour.hidden = showAll ? (!expanded && index >= 3) : tour.dataset.category !== selected.textContent;
+filters.forEach(button => button.onclick = () => {
+  filters.forEach(filter => filter.setAttribute('aria-pressed', String(button === filter)));
+  tours.forEach(tour => {
+    tour.hidden = button !== filters[0] && tour.dataset.category !== button.textContent;
   });
-  more.hidden = !showAll || expanded;
-}
-filters.forEach(button => button.onclick = () => filterTours(button));
-more.onclick = () => {
-  filterTours(filters[0], true);
-  tours[3].querySelector('button').focus();
-};
-filterTours(filters[0]);
+});
 
 // Use native dialogs for focus management and Escape handling.
 all('dialog').forEach(dialog => {
@@ -76,7 +67,7 @@ function updateTour() {
   $('#trip-name').textContent = tour ? tour.querySelector('.tour-title').textContent : 'Plan your trip';
   const desc = $('#description');
   desc.replaceChildren();
-  if (tour) desc.append(tour.querySelector('template').content.cloneNode(true));
+  if (tour) desc.append(tour.querySelector('.description').cloneNode(true));
   updatePrice();
 }
 function plan(index) {
@@ -89,7 +80,7 @@ function plan(index) {
 }
 tours.forEach((tour, index) => {
   choice.add(new Option(tour.querySelector('.tour-title').textContent, tour.dataset.name));
-  tour.querySelector('button').onclick = () => plan(index);
+  tour.querySelectorAll('button').forEach(button => button.onclick = () => plan(index));
 });
 all('.plan').forEach(link => link.onclick = event => {
   event.preventDefault();

@@ -20,7 +20,7 @@ svg {width:1.3em; height:1.3em; stroke:currentColor; stroke-width:1.8; stroke-li
 .skip {position:absolute; top:-10rem; background:white; z-index:10; padding:1rem}
 .skip:focus {top:0}
 .wrap {width:min(88%, 1420px); margin-inline:auto}
-.pill,.circle,.meet,.actions,.brand,.bar,nav,.base,.eyebrow,#sound,.scroll,.filters,.foot,.duration,.tour-label,.tour-title,#viewer div {display:flex; align-items:center}
+.pill,.circle,.actions,.brand,.bar,nav,.base,.eyebrow,#sound,.filters,.foot,.duration,.tour-label,.tour-title,#viewer div {display:flex; align-items:center}
 .pill,.circle {display:inline-flex; justify-content:center; border-radius:99px; transition:background .25s, color .25s, transform .25s}
 .pill {background:var(--sun); color:#112d22; font-size:15px; font-weight:650; gap:20px; padding:0 27px; height:56px; white-space:nowrap}
 .pill svg {stroke-width:2}
@@ -32,19 +32,9 @@ svg {width:1.3em; height:1.3em; stroke:currentColor; stroke-width:1.8; stroke-li
 .dark:hover {background:#295443}
 .border {background:none; border:1px solid var(--ink)}
 .actions {gap:clamp(22px,2.4vw,42px)}
-/* The scene and its interactive elements share the artwork's coordinates. */
-.hero {
-  color:var(--cream); background:#071e19; position:relative; isolation:isolate; overflow:hidden;
-  display:flex; flex-direction:column; justify-content:space-between;
-  height:100vh; height:100svh; min-height: max(690px,48vw); max-height:max(1050px,63vw);
-}
-.scene {position:absolute; width:clamp(102%,200svh,125%); height:100%; right:0; top:50%; transform:translateY(-50%); z-index:-2}
 .painting,.scene canvas {position:absolute; inset:0; width:100%; height:100%}
 .painting {object-fit:fill}
 .scene canvas {pointer-events:none}
-.hero::before {content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
-  background:linear-gradient(180deg,#031810ce,#03181066 10%,transparent 23%,transparent 76%,#021a12b8),
-    linear-gradient(90deg,#041a14a3, #051c176e 32%,transparent 60%)}
 .spot {position:absolute; left:82%; top:55%; transform:translate(-50%,-50%); border-radius:50%; padding:9px; color:white}
 .spot span {display:grid; place-items:center; font:300 23px/1 Inter,sans-serif; width:32px; height:32px; border-radius:50%; border:1.4px solid; background:#0a2b2080; box-shadow:0 0 0 6px #fff3; transition:.2s}
 .spot span::before {content:""; position:absolute; inset:6px; border:1px solid #fff9; border-radius:50%; animation:pulse 3s infinite}
@@ -60,25 +50,14 @@ nav a::after {content:""; position:absolute; bottom:0; left:0; right:0; height:2
 nav a:first-child::after,nav a:hover::after {transform:scaleX(1)}
 .menu {display:none}
 .bar .pill {height:48px; font-size:14px; padding-inline:22px; gap:16px; border-color:#fffc}
-.eyebrow,.scroll,.tour-label,.duration {font-weight:650; text-transform:uppercase; letter-spacing:.18em; font-size:12px; gap:11px}
+.eyebrow,.tour-label,.duration {font-weight:650; text-transform:uppercase; letter-spacing:.18em; font-size:12px; gap:11px}
 .eyebrow {color:var(--green)}
 .eyebrow::before {content:""; width:38px; height:1px; background:currentColor}
-.intro {padding-left:2%; padding-block:18px 32px; pointer-events:none}
-.intro a {pointer-events:auto}
 .intro .eyebrow,#guide .eyebrow,footer .eyebrow {color:var(--sun)}
-.intro .eyebrow {font-size:clamp(12px,1vw,16px)}
-.intro .eyebrow svg {width:1.45em; height:1.45em}
-.intro .eyebrow::before {display:none}
 h1,h2,.tour-title {font-family:var(--serif); font-weight:500; line-height:1; letter-spacing:-.045em}
-h1 {font-size:clamp(82px,min(8.7vw,15.5svh),166px); line-height:.94; margin:22px 0 26px -.035em; font-weight:510}
 em {font-weight:450; color:var(--green)}
-h1 em,#guide em,footer em {color:var(--sun)}
-.intro p {font-size:clamp(17px,1.31vw,22px); max-width:25em; text-wrap:pretty; line-height:1.62; text-shadow:0 1px 7px #09231f}
-.intro .actions {margin-top:34px}
-.meet {font-size:15px; font-weight:550; gap:11px; text-shadow:0 1px 6px #031713}
-.meet:hover,.foot a:hover,footer .actions a:not(.pill):hover {color:var(--sun)}
-.meet img {width:43px; height:43px; border:1.6px solid var(--cream); border-radius:100%}
-.meet svg {width:17px; margin-left:-4px}
+h1 em,footer em {color:var(--sun)}
+.foot a:hover,footer .actions a:not(.pill):hover {color:var(--sun)}
 .base {justify-content:space-between; padding:0 0 clamp(25px,4vh,54px); position:relative}
 #sound {gap:10px; font-size:13px; font-weight:550; min-height:44px}
 .wave {display:flex; gap:3px; height:25px; align-items:center}
@@ -90,9 +69,6 @@ h1 em,#guide em,footer em {color:var(--sun)}
 #sound[aria-pressed=true] i {animation-name:wave; animation-duration:.7s; animation-iteration-count:infinite; animation-direction:alternate}
 @keyframes wave {to{transform:scaleY(.3)}}
 .paused *,.paused *::before {animation-play-state:paused!important}
-.scroll {position:absolute; left:50%; transform:translateX(-50%); font-size:10px; font-weight:550; letter-spacing:.23em; flex-direction:column; gap:7px; text-shadow:0 1px 4px #001706}
-.scroll svg {width:21px; height:21px; animation:scroll 2.4s ease-in-out infinite}
-@keyframes scroll {50%{transform:translateY(5px)}}
 /* Tours and field photographs */
 .section {padding-block:clamp(72px,8vw,140px)}
 h2 {font-size:clamp(48px,5vw,90px); margin-top:20px; text-wrap:balance}
@@ -112,12 +88,9 @@ h2 {font-size:clamp(48px,5vw,90px); margin-top:20px; text-wrap:balance}
 .tour-label b {color:var(--ink); font-size:16px}
 .tour-title {font-size:clamp(26px,2.25vw,40px); justify-content:space-between; gap:10px; line-height:1.1; letter-spacing:-.035em}
 .tour-title svg {width:24px; height:24px}
-#more {display:flex; margin:48px auto 0}
-#guide,footer {background:var(--forest); color:var(--cream)}
-.bio,.faq {display:grid; grid-template-columns: .95fr 1.05fr; gap:9%; align-items:center}
-.bio img {width:100%; aspect-ratio:1/1.07; border-radius:50% 50% 12px 12px}
-.bio p,details p {margin-top:20px; max-width:49ch; line-height:1.8}
-.bio .pill {margin-top:28px}
+footer {background:var(--forest); color:var(--cream)}
+.faq {display:grid; grid-template-columns: .95fr 1.05fr; gap:9%; align-items:center}
+details p {margin-top:20px; max-width:49ch; line-height:1.8}
 .photos {display:grid; grid-template-columns:1fr 1.3fr 1fr; grid-template-rows:repeat(2,min(19vw,310px)); gap:18px; margin-top:42px}
 .photos a:first-child,.photos a:last-child {grid-row:1/3}
 .photos a:last-child {grid-column:3}
@@ -153,11 +126,7 @@ output {display:block; margin-top:20px; font-weight:650}
 #viewer img {width:auto; max-height:74svh; max-width:92vw; object-fit:contain; margin:auto}
 #viewer div {justify-content:space-between; gap:14px; padding:15px; font-size:14px; text-align:center}
 .prev svg {transform:rotate(180deg)}
-@media(max-aspect-ratio: 5/3) {
-  .scene {width:clamp(119%,200svh,134%); right:-2%}
-}
 @media(max-width:1000px) {
-  .hero {min-height:650px}
   .menu {display:flex; order:3; height:44px; width:40px; flex-direction:column; justify-content:center; align-items:center; gap:7px}
   .menu span {width:25px; height:1.5px; background:white}
   .menu[aria-expanded=true] span:first-child {transform:translateY(4.25px) rotate(45deg)}
@@ -166,26 +135,13 @@ output {display:block; margin-top:20px; font-weight:650}
   .bar .plan {margin-left:auto}
   nav {display:none; position:absolute; top:90%; right:0; background:var(--forest); border:1px solid #fff3; border-radius:14px; padding:18px 30px; gap:5px; align-items:start; flex-direction:column; min-width:235px}
   .menu[aria-expanded=true] + nav {display:flex}
-  .intro {padding-left:0}
-  .intro p {max-width:23em}
   .tours {gap:34px 18px}
-  .bio,.faq {gap:5%}
+  .faq {gap:5%}
 }
 @media(max-aspect-ratio: 6/5), (max-width:760px) {
-  .hero {height:auto; min-height:100svh; max-height:none; justify-content:start; --scene:clamp(350px,86vw,64svh)}
-  .scene {width:calc(2 * var(--scene)); height:var(--scene); top:0; transform:none; right:-1%}
-  .hero::before {background:linear-gradient(#00170edf, transparent 23%,transparent 65%, #071e19) 0 0 / 100% var(--scene) no-repeat}
-  .intro {margin-top:calc(var(--scene) * .77 - 96px); padding:0 0 35px}
   .bar {padding-block:22px}
-  h1 {font-size:clamp(60px,12vw,96px); margin:16px 0 20px}
-  .intro p {max-width:29em; font-size:16px}
-  .intro .actions {margin-top:24px}
   .base {padding:0 0 20px; margin-top:auto}
-  .scroll {display:none}
-  .spot {top:52%}
-  .hero .intro {position:relative}
-  .bio,.faq {grid-template-columns:1fr; gap:35px}
-  .bio img {max-width:480px; aspect-ratio:1; margin:auto}
+  .faq {grid-template-columns:1fr; gap:35px}
   .tours {grid-template-columns:repeat(2,1fr)}
   .filters {gap:7px; margin:26px 0}
   .filters button {font-size:13px; padding:9px 14px}
@@ -193,8 +149,6 @@ output {display:block; margin-top:20px; font-weight:650}
   .photos a:first-child,.photos a:last-child {grid-column:auto; grid-row:auto}
 }
 @media(max-width:600px) {
-  .hero {--scene:clamp(325px,min(108vw,48svh),500px)}
-  .scene {right:-3%}
   .bar {gap:8px; padding:15px 0}
   .brand {font-size:21px; gap:6px}
   .brand svg {width:42px; height:38px}
@@ -202,15 +156,6 @@ output {display:block; margin-top:20px; font-weight:650}
   .bar .plan {height:38px; font-size:12px; padding:0 13px; gap:7px}
   .menu {width:32px}
   .menu span {width:21px}
-  .intro {margin-top:calc(var(--scene) * .8 - 74px); padding-bottom:22px}
-  .intro .eyebrow {font-size:11px}
-  h1 {font-size:16vw}
-  .intro p {font-size:15px}
-  .intro .actions {gap:19px; flex-wrap:wrap}
-  .intro .pill {height:49px; padding-inline:19px; gap:12px; font-size:14px}
-  .meet {font-size:13px; gap:8px}
-  .meet img {width:35px; height:35px}
-  .meet svg {display:none}
   .tours {grid-template-columns:1fr}
   .section {padding-top:62px}
   .inside {padding:24px 18px}
@@ -221,11 +166,123 @@ output {display:block; margin-top:20px; font-weight:650}
   .spot span {width:26px; height:26px; font-size:20px}
 }
 @media(max-width:380px) {
-  .bar .pill svg,.meet img {display:none}
-  .intro .actions {gap:14px}
-  .intro .pill {padding:0 14px}
+  .bar .pill svg {display:none}
 }
 @media(prefers-reduced-motion:reduce) {
   :root {scroll-behavior:auto}
   *,*::after {transition:none!important}
+}
+/* The original Lushoto panorama */
+.hero,.forest {position:relative; isolation:isolate; overflow:hidden; background:var(--forest); color:var(--cream)}
+.hero {min-height:clamp(530px,68svh,810px); display:flex; flex-direction:column}
+.vista,.hero::before,.mist {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+.vista {object-position:55% 40%; z-index:-3; animation:breathe 32s ease-in-out infinite alternate}
+.mist {z-index:-2; background:radial-gradient(ellipse 42% 8% at 20% 62%,#ffe8ba66,transparent),radial-gradient(ellipse 28% 5% at 74% 44%,#fff5,transparent); animation:drift 22s ease-in-out infinite alternate}
+.hero::before {content:""; z-index:-1; background:linear-gradient(#041e2bb8, #11272652 30%, #091d18a1 68%, #0318117a)}
+.birds {position:absolute; width:clamp(100px,12vw,200px); height:auto; left:12%; top:26%; stroke:none; fill:#152820; animation:glide 36s linear infinite; z-index:-1}
+.birds use {transform-box:fill-box; transform-origin:center; animation:flap 1.7s ease-in-out infinite}
+.birds use:nth-child(odd) {animation-delay:-.7s}
+.birds use:last-child {animation-delay:-1.25s}
+@keyframes breathe {to{transform:scale(1.055)}}
+@keyframes drift {from{transform:translateX(-20%);opacity:.5}to{transform:translateX(15%)}}
+@keyframes glide {0%{transform:translate(-10vw,1vh);opacity:0}10%,72%{opacity:.83}90%,100%{transform:translate(78vw,-11vh);opacity:0}}
+@keyframes flap {0%,60%,100%{transform:scaleY(1)}78%{transform:scaleY(-.55)}}
+.intro {margin:auto; padding:44px 0 124px; text-align:center; text-shadow:0 2px 20px #02191080}
+.intro .eyebrow {justify-content:center; letter-spacing:.22em; color:white}
+.intro .eyebrow::after {content:""; width:38px; height:1px; background:currentColor}
+h1 {font-size:clamp(58px,7.3vw,132px); margin:18px auto 22px; font-weight:520}
+h1 em {white-space:nowrap; color:#ffe09a}
+.intro p {max-width:54ch; margin:auto; font-size:clamp(17px,1.3vw,22px); text-wrap:balance; text-shadow:0 1px 5px #051b15}
+.intro .pill {margin-top:30px; text-shadow:none}
+.hero .motion {position:absolute; bottom:26px; left:5%}
+.bio {text-align:center; position:relative; margin-top:-70px; scroll-margin-top:28px; padding-bottom:65px}
+.bio img {margin:auto; border-radius:50%; border:6px solid var(--cream); box-shadow:0 6px 23px #12281b20}
+.bio h2 {max-width:25ch; font-size:clamp(40px,4vw,70px); margin:22px auto 25px; line-height:1.04}
+.bio p {max-width:69ch; margin:15px auto 0; font-size:clamp(16px,1.18vw,20px); line-height:1.8; text-wrap:pretty}
+#tours {border-top:1px solid #163b2b30; padding-top:clamp(30px,4vw,74px)}
+.sub {margin-top:22px}
+.tour {display:flex; flex-direction:column}
+.tour-label {font-size:12px}
+.tour-title {font-size:clamp(26px,2.1vw,38px)}
+.description {font-size:15px; color:#41554a; margin:16px 0 20px; line-height:1.65}
+.rates {margin-top:auto; padding:15px 0 8px; border-top:1px solid #173c2b33; font-size:14px}
+.rates b {display:block; margin-bottom:7px; font-weight:600}
+.rates div {display:flex; justify-content:space-between; padding:3px 0; color:#42594b}
+.rates strong {font-variant-numeric:tabular-nums; font-weight:600; color:var(--ink)}
+.calculate {text-align:left; font-size:14px; font-weight:600; display:flex; align-items:center; gap:9px; color:#356443; padding:10px 0 17px}
+.calculate:hover {text-decoration:underline}
+.tour .actions {gap:10px}
+.btn,.float {display:flex; justify-content:center; align-items:center; gap:9px; font-size:14px; padding:12px 16px; border-radius:28px; font-weight:600; background:var(--ink); color:var(--cream)}
+.btn {flex:1}
+.btn.alt {background:none; color:var(--ink); border:1px solid #15372e70}
+.btn:hover,.float:hover {background:#256348; color:white}
+.float {position:fixed; right:22px; bottom:22px; z-index:5; background:#12643f; box-shadow:0 3px 16px #04221b33; border:1px solid #fff8}
+.float svg {width:23px; height:23px}
+.why {padding:60px 0; background:#ebeede}
+.why h2 {margin-top:0; font-size:clamp(38px,3.8vw,60px)}
+.why ul {display:grid; grid-template-columns:repeat(4,1fr); gap:35px; list-style:none; padding:0; margin:32px 0 0}
+.why li {font-size:15px}
+.why b {display:block; font:550 25px/1.1 var(--serif); margin-bottom:12px; letter-spacing:-.03em}
+footer .section {padding-bottom:94px}
+/* Animated gallery */
+.forest {display:grid; min-height:max(410px,42vw); align-items:center}
+.scene {position:absolute; aspect-ratio:2; width:max(820px,100%); top:50%; right:0; transform:translateY(-50%); z-index:-2}
+.forest::before {content:""; position:absolute; inset:0; background:linear-gradient(90deg,#021b1499,transparent 58%),linear-gradient(transparent 75%,#04180e99); pointer-events:none; z-index:-1}
+.forest-copy {pointer-events:none}
+.forest-copy .eyebrow,.forest-copy em {color:var(--sun)}
+.forest-copy h2 {font-size:clamp(60px,6.6vw,120px); margin:14px 0 30px}
+.forest-copy .pill {pointer-events:auto}
+.base {position:absolute; left:6%; bottom:0; width:calc(94% - 230px); padding:0 0 25px}
+.photos {margin:0}
+@media(max-width:1000px){
+  .why ul {grid-template-columns:1fr 1fr}
+  .tours {grid-template-columns:repeat(2,1fr); gap:42px 25px}
+  .intro {padding:55px 0 115px}
+  .float span {display:none}
+  .float {padding:13px; bottom:14px; right:14px}
+  .base {width:calc(94% - 88px); padding-bottom:17px}
+}
+@media(max-width:760px){
+  .hero {min-height:540px}
+  .intro {padding:54px 0 106px}
+  .intro p {font-size:16px}
+  .intro .eyebrow {font-size:11px}
+  h1 {font-size:clamp(49px,12vw,72px); margin:19px auto; line-height:.97}
+  h1 em {display:block}
+  .birds {top:18%; width:90px}
+  .bio {margin-top:-55px; padding-bottom:44px}
+  .bio img {width:110px; height:110px; border-width:4px}
+  .bio p {text-align:left; line-height:1.7}
+  .forest {min-height:0; padding:calc(78vw - 45px) 0 85px}
+  .scene {width:164%; top:0; transform:none; right:-2%}
+  .forest::before {background:linear-gradient(transparent 46vw,var(--forest) 81vw)}
+  .forest-copy h2 {font-size:54px; margin:12px 0 20px}
+  .forest-copy .pill {height:46px}
+  .why ul {gap:25px}
+  .btn {padding:12px 8px}
+}
+@media(max-width:600px){
+  .tours,.why ul {grid-template-columns:1fr}
+  .intro p {font-size:15px}
+  .intro .pill {margin-top:24px; height:48px}
+  .hero .motion {bottom:19px}
+  .tour-title {font-size:30px}
+  .why {padding:46px 0}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero:not(.playing) *, .forest:not(.playing) *::before {animation-play-state:paused}
+}
+/* Keep the quick contact link in the page margin while reading. */
+@media(min-width:1001px) {
+  .float:not(:hover):not(:focus-visible) span {display:none}
+  .float {right:calc(3% - 24px); padding:12px}
+}
+@media(max-width:1000px) {
+  .float {right:0; bottom:20px; padding:11px 6px; border-radius:15px 0 0 15px; border-right:0}
+  .float svg {width:22px; height:22px}
+  .bio,main .section,.why .wrap {width:min(88%,100% - 80px)}
+}
+@media(max-width:650px) {
+  .bio,main .section,.why .wrap {width:auto; margin-inline:5% 42px}
+  .bio img,.bio h2 {position:relative; left:calc(21px - 2.5vw)}
 }

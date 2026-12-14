@@ -8,9 +8,9 @@ For local development run `python3 -m http.server 4173` here and open http://loc
 
 ## Editing
 
-- `index.html` contains ten tour cards. Each card's data-name is the name sent in enquiries. The four data-rates values are USD per person for 1, 2, 3–4 and 5+ guests. Keep the visible starting price in sync with the final rate. The template inside each card holds the description and inclusions.
+- `index.html` contains ten tour cards. Each card's data-name is the name sent in enquiries. The four data-rates values are USD per person for 1, 2, 3–4 and 5+ guests. Keep the visible starting price in sync with the final rate. Each description includes the original inclusions. Update the displayed rate table whenever the calculator rates change.
 - `script.js` handles navigation, filters, gallery and group totals. Email and WhatsApp buttons open a draft. Mahanyu confirms requests directly. The site does not take payments or store enquiries. Contact details appear in the footer and in the draft builder.
-- `forest.js` draws the eye, birds, forest fronds and floating lights using canvas. Their coordinates match the 1774 × 887 illustration. The artwork hotspot opens the chameleon photo. The optional synthesised soundscape starts only on request. Motion respects the browser preference, pauses out of view and can be toggled.
+- `forest.js` draws the eye, birds, forest fronds and floating lights using canvas. Their coordinates match the 1774 × 887 illustration. The homepage uses the original panorama with animated birds and mist. The gallery artwork hotspot opens the chameleon photo. The optional synthesised soundscape starts only on request. Motion respects the browser preference, pauses out of view and can be toggled.
 - `styles.css` contains responsive layouts and local font declarations.
 
 ## Assets

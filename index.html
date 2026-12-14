@@ -7,9 +7,9 @@
   <meta name="description" content="Join Mahanyu for guided hikes, rainforest walks, waterfalls and village visits in the Usambara Mountains of Tanzania. Compare group prices and book directly.">
   <meta name="theme-color" content="#0a2821">
   <meta property="og:title" content="Explore the Usambara Mountains with Mahanyu">
-  <meta property="og:image" content="https://mahanyu113-natureguide.github.io/website/assets/forest.webp">
+  <meta property="og:image" content="https://mahanyu113-natureguide.github.io/website/assets/tours/landscape.webp">
   <link rel="icon" href="assets/favicon.svg">
-  <link rel="preload" href="assets/forest.webp" as="image">
+  <link rel="preload" href="assets/tours/landscape.webp" as="image">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
   <script defer src="forest.js"></script>
@@ -33,165 +33,207 @@
   <a class="skip" href="#tours">Skip to tours</a>
   <main>
     <section class="hero" id="home" aria-labelledby="title">
-      <div class="scene">
-        <img class="painting" alt="Illustration of a green chameleon above the forested Usambara Mountains at sunrise" src="assets/forest.webp" width="1774" height="887" fetchpriority="high">
-        <canvas aria-hidden="true"></canvas>
-        <button class="spot" aria-label="Discover the chameleon" aria-haspopup="dialog"><span>+</span></button>
-      </div>
+      <img class="vista" width="1600" height="1066" src="assets/tours/landscape.webp" fetchpriority="high" alt="View over the Usambara Mountains near Lushoto, Tanzania">
+      <div class="mist" aria-hidden="true"></div>
+      <svg class="birds" viewBox="0 0 160 60" aria-hidden="true">
+        <defs><path id="wing" d="M0 0 Q7 -3 13 3 Q19 -4 26 -3 Q20 -2 13 6 Q7 0 0 0Z"/></defs>
+        <use href="#wing" x="6" y="12"/><use href="#wing" x="45" y="33"/><use href="#wing" x="81" y="21"/><use href="#wing" x="126" y="4"/>
+      </svg>
       <header class="bar wrap">
         <a class="brand" href="#home"><svg><use href="#mountain"/></svg><span>Mahanyu<small>Nature Guide</small></span></a>
         <button class="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
         <nav id="nav" aria-label="Main">
-          <a href="#home">Home</a><a href="#tours">Tours</a><a href="#guide">Meet Mahanyu</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+          <a href="#home">Home</a><a href="#guide">Meet Mahanyu</a><a href="#tours">Tours</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
         </nav>
         <a class="pill outline plan" href="#contact">Plan your trip <svg><use href="#ne"/></svg></a>
       </header>
       <div class="intro wrap">
         <div class="eyebrow"><svg><use href="#pin"/></svg>Lushoto, Tanzania</div>
-        <h1 id="title">Usambara<br><em>Mountains</em></h1>
-        <p>Explore misty forests, hidden waterfalls and village trails with Mahanyu, your local guide in Lushoto.</p>
-        <div class="actions">
-          <a href="#tours" class="pill">Explore tours <svg><use href="#down"/></svg></a>
-          <a class="meet" href="#guide"><img src="assets/tours/portrait.webp" alt="" width="44" height="44">Meet Mahanyu <svg><use href="#ne"/></svg></a>
-        </div>
+        <h1 id="title">Mahanyu <em>Nature Guide</em></h1>
+        <p>Authentic local guiding in Lushoto and the Usambara Mountains. Clear prices in USD, booked directly with your guide.</p>
+        <a class="pill" href="#tours">See the tours <svg><use href="#down"/></svg></a>
       </div>
-      <div class="base wrap">
-        <button id="sound" aria-pressed="false" aria-label="Forest sounds"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> <span>Sound off</span></button>
-        <a class="scroll" href="#tours">Scroll to explore <svg><use href="#down"/></svg></a>
-        <button id="motion" class="circle" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
-      </div>
+      <button class="circle motion" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
+    </section>
+    <section class="wrap bio" id="guide">
+      <img src="assets/tours/portrait.webp" alt="Mahanyu, your local guide in Lushoto" width="144" height="144">
+      <h2><em>Karibu,</em> welcome to the Usambara Mountains</h2>
+      <p>My name is Mahanyu, and I am proud to call these mountains home. Growing up in Lushoto, I came to know its trails, its stories and the Shambaa traditions that make this place so special. I love sharing them with every guest who walks with me.</p>
+      <p>Whether you would like a gentle village walk, a rainforest trek or a multi-day hike, I will shape the day around your pace and interests. Every tour is safe, relaxed and personal, with fair prices and no middleman fees. I also take photos and videos along the way, so you leave with memories to keep.</p>
     </section>
     <section id="tours" class="wrap section">
-      <div class="eyebrow">Guided tours</div>
-      <h2>Choose your <em>adventure</em></h2>
+      <h2>Guided tours and <em>experiences</em></h2>
+      <p class="sub">Prices are per person in US dollars. The more people in your group, the lower the price.</p>
       <div class="filters" role="group" aria-label="Filter tours">
         <button aria-pressed="true">All tours</button><button aria-pressed="false">Hiking</button><button aria-pressed="false">Waterfalls</button><button aria-pressed="false">Culture</button><button aria-pressed="false">Adventure</button>
       </div>
       <div class="tours">
-        <article class="tour" data-category="Hiking" data-name="Magamba Rainforest Trekking" data-rates="40,36,32,29">
+        <article class="tour" data-category="Culture" data-name="Usambara Local Coffee and Cultural Village Tour" data-rates="35,31,28,25">
           <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/magamba.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
+            <span class="cover"><img loading="lazy" src="assets/tours/coffee.webp" alt="" width="1000" height="700">
+              <span class="duration">From $25 per person</span>
             </span>
-            <span class="tour-label">Hiking <span>From <b>$29</b> / person</span></span>
-            <span class="tour-title">Magamba Rainforest trek<svg><use href="#ne"/></svg></span>
+            <span class="tour-label">Culture &middot; Half day</span>
+            <span class="tour-title">Usambara Local Coffee and Cultural Village Tour<svg><use href="#ne"/></svg></span>
           </button>
-          <template><p>Trek through Magamba Nature Forest Reserve, look for colobus monkeys, visit caves and hike toward Irente/Yoghoi.</p><p><strong>Included</strong> Park fees, guide, meal, snacks, water and photos.</p></template>
+          <p class="description">Farm-to-cup coffee roasting and tasting, plus a village and cultural walk in Lushoto. Includes local guide, coffee tasting, snacks, drinking water and photos/videos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$35 each</strong></div><div><span>2 people</span><strong>$31 each</strong></div><div><span>3-4 people</span><strong>$28 each</strong></div><div><span>5+ people</span><strong>$25 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Usambara%20Local%20Coffee%20and%20Cultural%20Village%20Tour.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Usambara%20Local%20Coffee%20and%20Cultural%20Village%20Tour&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Usambara%20Local%20Coffee%20and%20Cultural%20Village%20Tour.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
         </article>
         <article class="tour" data-category="Hiking" data-name="Usambara Mountains Hiking and Viewpoint Tour" data-rates="36,32,29,26">
           <button class="tour-link" aria-haspopup="dialog">
             <span class="cover"><img loading="lazy" src="assets/tours/irente.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Half day</span>
+              <span class="duration">From $26 per person</span>
             </span>
-            <span class="tour-label">Hiking <span>From <b>$26</b> / person</span></span>
-            <span class="tour-title">Irente Viewpoint hike<svg><use href="#ne"/></svg></span>
+            <span class="tour-label">Hiking &middot; Half day</span>
+            <span class="tour-title">Usambara Mountains Hiking and Viewpoint Tour<svg><use href="#ne"/></svg></span>
           </button>
-          <template><p>A guided mountain hike to the Irente Viewpoint for sweeping views over the lowlands.</p><p><strong>Included</strong> Guide, trail snacks, bottled water and photography.</p></template>
-        </article>
-        <article class="tour" data-category="Culture" data-name="Usambara Local Coffee and Cultural Village Tour" data-rates="35,31,28,25">
-          <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/coffee.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Half day</span>
-            </span>
-            <span class="tour-label">Culture <span>From <b>$25</b> / person</span></span>
-            <span class="tour-title">Coffee & village walk<svg><use href="#ne"/></svg></span>
-          </button>
-          <template><p>Farm-to-cup coffee roasting and tasting, plus a village and cultural walk in Lushoto.</p><p><strong>Included</strong> Local guide, coffee tasting, snacks, drinking water and photos/videos.</p></template>
-        </article>
-        <article class="tour" data-category="Waterfalls" data-name="Kisasa Waterfall and Village Walk Tour" data-rates="43,39,35,31">
-          <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/kisasa.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
-            </span>
-            <span class="tour-label">Waterfalls <span>From <b>$31</b> / person</span></span>
-            <span class="tour-title">Kisasa Falls & village walk<svg><use href="#ne"/></svg></span>
-          </button>
-          <template><p>Hike down to the hidden Kisasa Waterfall, swim or relax by the water and meet Shambaa villagers.</p><p><strong>Included</strong> Entrance fees, guide, meal, snacks, water and photos.</p></template>
-        </article>
-        <article class="tour" data-category="Hiking" data-name="3 Days Lushoto to Mtae Trekking Tour" data-rates="180,155,135,122">
-          <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/mtae.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>3 days</span>
-            </span>
-            <span class="tour-label">Hiking <span>From <b>$122</b> / person</span></span>
-            <span class="tour-title">Lushoto to Mtae trek<svg><use href="#ne"/></svg></span>
-          </button>
-          <template><p>A 3-day ridge trek from Lushoto across the Usambara Mountains to Mtae, the &quot;Balcony of Usambara&quot;.</p><p><strong>Included</strong> Guide, full meals, accommodation support, water and photos.</p></template>
-        </article>
-        <article class="tour" data-category="Adventure" data-name="Mkuzi Zipline, Obstacle Course, Forest and Waterfall" data-rates="48,44,39,33">
-          <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/zipline.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
-            </span>
-            <span class="tour-label">Adventure <span>From <b>$33</b> / person</span></span>
-            <span class="tour-title">Mkuzi zipline & forest walk<svg><use href="#ne"/></svg></span>
-          </button>
-          <template><p>Forest hiking, waterfalls and canopy obstacles. The zipline fee is paid separately on site.</p><p><strong>Included</strong> Guide, park fees, meal, snacks, water and photos.</p></template>
+          <p class="description">A guided mountain hike to the Irente Viewpoint for sweeping views over the lowlands. Includes guide, trail snacks, bottled water and photography.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$36 each</strong></div><div><span>2 people</span><strong>$32 each</strong></div><div><span>3-4 people</span><strong>$29 each</strong></div><div><span>5+ people</span><strong>$26 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Usambara%20Mountains%20Hiking%20and%20Viewpoint%20Tour.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Usambara%20Mountains%20Hiking%20and%20Viewpoint%20Tour&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Usambara%20Mountains%20Hiking%20and%20Viewpoint%20Tour.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
         </article>
         <article class="tour" data-category="Culture" data-name="Historical Town Tour and Village Walk" data-rates="37,33,30,26">
           <button class="tour-link" aria-haspopup="dialog">
             <span class="cover"><img loading="lazy" src="assets/tours/lushoto.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Half day</span>
+              <span class="duration">From $26 per person</span>
             </span>
-            <span class="tour-label">Culture <span>From <b>$26</b> / person</span></span>
-            <span class="tour-title">Historic Lushoto & villages<svg><use href="#ne"/></svg></span>
+            <span class="tour-label">Culture &middot; Half day</span>
+            <span class="tour-title">Historical Town Tour and Village Walk<svg><use href="#ne"/></svg></span>
           </button>
-          <template><p>Explore the colonial history of Lushoto (formerly Wilhelmstal), old German architecture, local markets and nearby villages.</p><p><strong>Included</strong> Guide, snacks, water and photos.</p></template>
+          <p class="description">Explore the colonial history of Lushoto (formerly Wilhelmstal), old German architecture, local markets and nearby villages. Includes guide, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$37 each</strong></div><div><span>2 people</span><strong>$33 each</strong></div><div><span>3-4 people</span><strong>$30 each</strong></div><div><span>5+ people</span><strong>$26 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Historical%20Town%20Tour%20and%20Village%20Walk.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Historical%20Town%20Tour%20and%20Village%20Walk&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Historical%20Town%20Tour%20and%20Village%20Walk.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
+        </article>
+        <article class="tour" data-category="Hiking" data-name="Magamba Rainforest Trekking" data-rates="40,36,32,29">
+          <button class="tour-link" aria-haspopup="dialog">
+            <span class="cover"><img loading="lazy" src="assets/tours/magamba.webp" alt="" width="1000" height="700">
+              <span class="duration">From $29 per person</span>
+            </span>
+            <span class="tour-label">Hiking &middot; Full day</span>
+            <span class="tour-title">Magamba Rainforest Trekking<svg><use href="#ne"/></svg></span>
+          </button>
+          <p class="description">Trek through Magamba Nature Forest Reserve, look for colobus monkeys, visit caves and hike toward Irente/Yoghoi. Includes park fees, guide, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$40 each</strong></div><div><span>2 people</span><strong>$36 each</strong></div><div><span>3-4 people</span><strong>$32 each</strong></div><div><span>5+ people</span><strong>$29 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Magamba%20Rainforest%20Trekking.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Magamba%20Rainforest%20Trekking&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Magamba%20Rainforest%20Trekking.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
         </article>
         <article class="tour" data-category="Waterfalls" data-name="Kisasa Waterfalls and Ndekai Viewpoint Combo" data-rates="41,37,33,29">
           <button class="tour-link" aria-haspopup="dialog">
             <span class="cover"><img loading="lazy" src="assets/tours/ndekai.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
+              <span class="duration">From $29 per person</span>
             </span>
-            <span class="tour-label">Waterfalls <span>From <b>$29</b> / person</span></span>
-            <span class="tour-title">Kisasa Falls & Ndekai Viewpoint<svg><use href="#ne"/></svg></span>
+            <span class="tour-label">Waterfalls &middot; Full day</span>
+            <span class="tour-title">Kisasa Waterfalls and Ndekai Viewpoint Combo<svg><use href="#ne"/></svg></span>
           </button>
-          <template><p>A full-day trek to the Kisasa Waterfalls and up to the Ndekai Viewpoint.</p><p><strong>Included</strong> Guide, meal, snacks, water and photos.</p></template>
-        </article>
-        <article class="tour" data-category="Waterfalls" data-name="Mkuzi Nature Forest Reserve and Waterfalls" data-rates="45,41,36,32">
-          <button class="tour-link" aria-haspopup="dialog">
-            <span class="cover"><img loading="lazy" src="assets/tours/mkuzi.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
-            </span>
-            <span class="tour-label">Waterfalls <span>From <b>$32</b> / person</span></span>
-            <span class="tour-title">Mkuzi Forest & waterfalls<svg><use href="#ne"/></svg></span>
-          </button>
-          <template><p>An eco-hike through Mkuzi Nature Forest Reserve to pristine waterfalls, with unique plants, birds and monkeys.</p><p><strong>Included</strong> Entry fees, guide, meal, snacks, water and photos.</p></template>
+          <p class="description">A full-day trek to the Kisasa Waterfalls and up to the Ndekai Viewpoint. Includes guide, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$41 each</strong></div><div><span>2 people</span><strong>$37 each</strong></div><div><span>3-4 people</span><strong>$33 each</strong></div><div><span>5+ people</span><strong>$29 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Kisasa%20Waterfalls%20and%20Ndekai%20Viewpoint%20Combo.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Kisasa%20Waterfalls%20and%20Ndekai%20Viewpoint%20Combo&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Kisasa%20Waterfalls%20and%20Ndekai%20Viewpoint%20Combo.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
         </article>
         <article class="tour" data-category="Culture" data-name="Town Tour, Village Walk and Traditional Beer Making" data-rates="42,38,34,30">
           <button class="tour-link" aria-haspopup="dialog">
             <span class="cover"><img loading="lazy" src="assets/tours/boha.webp" alt="" width="1000" height="700">
-              <span class="duration"><svg><use href="#clock"/></svg>Full day</span>
+              <span class="duration">From $30 per person</span>
             </span>
-            <span class="tour-label">Culture <span>From <b>$30</b> / person</span></span>
-            <span class="tour-title">Village walk & beer making<svg><use href="#ne"/></svg></span>
+            <span class="tour-label">Culture &middot; Full day</span>
+            <span class="tour-title">Town Tour, Village Walk and Traditional Beer Making<svg><use href="#ne"/></svg></span>
           </button>
-          <template><p>Discover Lushoto town and nearby villages, then see how 'Boha', a local sugarcane beer, is brewed with community elders.</p><p><strong>Included</strong> Guide, meal, snacks, water and photos.</p></template>
+          <p class="description">Discover Lushoto town and nearby villages, then see how 'Boha', a local sugarcane beer, is brewed with community elders. Includes guide, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$42 each</strong></div><div><span>2 people</span><strong>$38 each</strong></div><div><span>3-4 people</span><strong>$34 each</strong></div><div><span>5+ people</span><strong>$30 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Town%20Tour%2C%20Village%20Walk%20and%20Traditional%20Beer%20Making.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Town%20Tour%2C%20Village%20Walk%20and%20Traditional%20Beer%20Making&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Town%20Tour%2C%20Village%20Walk%20and%20Traditional%20Beer%20Making.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
+        </article>
+        <article class="tour" data-category="Waterfalls" data-name="Kisasa Waterfall and Village Walk Tour" data-rates="43,39,35,31">
+          <button class="tour-link" aria-haspopup="dialog">
+            <span class="cover"><img loading="lazy" src="assets/tours/kisasa.webp" alt="" width="1000" height="700">
+              <span class="duration">From $31 per person</span>
+            </span>
+            <span class="tour-label">Waterfalls &middot; Full day</span>
+            <span class="tour-title">Kisasa Waterfall and Village Walk Tour<svg><use href="#ne"/></svg></span>
+          </button>
+          <p class="description">Hike down to the hidden Kisasa Waterfall, swim or relax by the water and meet Shambaa villagers. Includes entrance fees, guide, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$43 each</strong></div><div><span>2 people</span><strong>$39 each</strong></div><div><span>3-4 people</span><strong>$35 each</strong></div><div><span>5+ people</span><strong>$31 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Kisasa%20Waterfall%20and%20Village%20Walk%20Tour.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Kisasa%20Waterfall%20and%20Village%20Walk%20Tour&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Kisasa%20Waterfall%20and%20Village%20Walk%20Tour.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
+        </article>
+        <article class="tour" data-category="Waterfalls" data-name="Mkuzi Nature Forest Reserve and Waterfalls" data-rates="45,41,36,32">
+          <button class="tour-link" aria-haspopup="dialog">
+            <span class="cover"><img loading="lazy" src="assets/tours/mkuzi.webp" alt="" width="1000" height="700">
+              <span class="duration">From $32 per person</span>
+            </span>
+            <span class="tour-label">Waterfalls &middot; Full day</span>
+            <span class="tour-title">Mkuzi Nature Forest Reserve and Waterfalls<svg><use href="#ne"/></svg></span>
+          </button>
+          <p class="description">An eco-hike through Mkuzi Nature Forest Reserve to pristine waterfalls, with unique plants, birds and monkeys. Includes entry fees, guide, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$45 each</strong></div><div><span>2 people</span><strong>$41 each</strong></div><div><span>3-4 people</span><strong>$36 each</strong></div><div><span>5+ people</span><strong>$32 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Mkuzi%20Nature%20Forest%20Reserve%20and%20Waterfalls.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Mkuzi%20Nature%20Forest%20Reserve%20and%20Waterfalls&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Mkuzi%20Nature%20Forest%20Reserve%20and%20Waterfalls.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
+        </article>
+        <article class="tour" data-category="Adventure" data-name="Mkuzi Zipline, Obstacle Course, Forest and Waterfall" data-rates="48,44,39,33">
+          <button class="tour-link" aria-haspopup="dialog">
+            <span class="cover"><img loading="lazy" src="assets/tours/zipline.webp" alt="" width="1000" height="700">
+              <span class="duration">From $33 per person</span>
+            </span>
+            <span class="tour-label">Adventure &middot; Full day</span>
+            <span class="tour-title">Mkuzi Zipline, Obstacle Course, Forest and Waterfall<svg><use href="#ne"/></svg></span>
+          </button>
+          <p class="description">Forest hiking, waterfalls and canopy obstacles. The zipline fee is paid separately on site. Includes guide, park fees, meal, snacks, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$48 each</strong></div><div><span>2 people</span><strong>$44 each</strong></div><div><span>3-4 people</span><strong>$39 each</strong></div><div><span>5+ people</span><strong>$33 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%20Mkuzi%20Zipline%2C%20Obstacle%20Course%2C%20Forest%20and%20Waterfall.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%20Mkuzi%20Zipline%2C%20Obstacle%20Course%2C%20Forest%20and%20Waterfall&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%20Mkuzi%20Zipline%2C%20Obstacle%20Course%2C%20Forest%20and%20Waterfall.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
+        </article>
+        <article class="tour" data-category="Hiking" data-name="3 Days Lushoto to Mtae Trekking Tour" data-rates="180,155,135,122">
+          <button class="tour-link" aria-haspopup="dialog">
+            <span class="cover"><img loading="lazy" src="assets/tours/mtae.webp" alt="" width="1000" height="700">
+              <span class="duration">From $122 per person</span>
+            </span>
+            <span class="tour-label">Hiking &middot; 3 days</span>
+            <span class="tour-title">3 Days Lushoto to Mtae Trekking Tour<svg><use href="#ne"/></svg></span>
+          </button>
+          <p class="description">A 3-day ridge trek from Lushoto across the Usambara Mountains to Mtae, the &quot;Balcony of Usambara&quot;. Includes guide, full meals, accommodation support, water and photos.</p>
+          <div class="rates"><b>Price per person by group size</b><div><span>1 person</span><strong>$180 each</strong></div><div><span>2 people</span><strong>$155 each</strong></div><div><span>3-4 people</span><strong>$135 each</strong></div><div><span>5+ people</span><strong>$122 each</strong></div></div>
+          <button class="calculate" aria-haspopup="dialog">Calculate group price <svg><use href="#right"/></svg></button>
+          <div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20book%3A%203%20Days%20Lushoto%20to%20Mtae%20Trekking%20Tour.">WhatsApp</a><a class="btn alt" href="mailto:mahanyu113@gmail.com?subject=Booking%3A%203%20Days%20Lushoto%20to%20Mtae%20Trekking%20Tour&amp;body=Hello%20Mahanyu%2C%0A%0AI%20would%20like%20to%20book%3A%203%20Days%20Lushoto%20to%20Mtae%20Trekking%20Tour.%0ADate%3A%0ANumber%20of%20people%3A%0A">Email</a></div>
         </article>
       </div>
-      <button id="more" class="pill dark">View all 10 tours <svg><use href="#down"/></svg></button>
-      <noscript>For prices and bookings, <a href="#contact">contact Mahanyu</a>.</noscript>
     </section>
-    <section id="guide">
-      <div class="wrap section bio">
-        <img src="assets/photos/mahanyu-640.webp" srcset="assets/photos/mahanyu-1280.webp 2x" loading="lazy" alt="Mahanyu walking a forest trail">
-        <div>
-          <div class="eyebrow">Your local guide</div>
-          <h2>Karibu, I’m <em>Mahanyu.</em></h2>
-          <p>I grew up in Lushoto, walking these trails and learning the stories and traditions of the Shambaa people. Today I get to share them with you.</p>
-          <p>We can slow down to look for chameleons, stop for coffee in a village or spend three days hiking to Mtae. Tell me what interests you and we’ll plan a walk at your pace.</p>
-          <a href="#contact" class="pill plan">Plan a walk with me <svg><use href="#ne"/></svg></a>
+    <section class="why"> <div class="wrap">
+  <h2>Why book direct</h2>
+  <ul>
+    <li><b>No middleman fees</b>You pay the guide directly, so the price you see is the price you pay.</li>
+    <li><b>Local knowledge</b>Born in Lushoto, with insider knowledge of trails, villages and culture.</li>
+    <li><b>Photos included</b>Photos and videos of your day are part of every tour.</li>
+    <li><b>Fast replies</b>Message on WhatsApp and get your date confirmed quickly.</li>
+  </ul>
+    </div></section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="forest">
+      <div class="scene">
+        <img class="painting" alt="Illustration of a green chameleon above the forested Usambara Mountains at sunrise" src="assets/forest.webp" width="1774" height="887" loading="lazy">
+        <canvas aria-hidden="true"></canvas>
+        <button class="spot" aria-label="Discover the chameleon" aria-haspopup="dialog"><span>+</span></button>
+      </div>
+        <div class="wrap forest-copy">
+          <div class="eyebrow">Photo gallery</div>
+          <h2 id="gallery-title">On the <em>trail</em></h2>
+          <a class="pill" href="#photos">View photos <svg><use href="#down"/></svg></a>
+        </div>
+        <div class="base wrap">
+        <button id="sound" aria-pressed="false" aria-label="Forest sounds"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> <span>Sound off</span></button>
+
+        <button id="motion" class="circle motion" aria-label="Pause motion" title="Pause motion"><svg><use href="#pause"/></svg></button>
         </div>
       </div>
-    </section>
-    <section class="wrap section" id="gallery">
-      <div class="eyebrow">Photo gallery</div>
-      <h2>On the <em>trail</em></h2>
+      <div class="wrap section" id="photos">
       <div class="photos">
         <a href="assets/photos/ridge-walk-1280.webp"><img loading="lazy" src="assets/photos/ridge-walk-640.webp" alt="Looking out over the valley"><svg><use href="#expand"/></svg></a>
         <a href="assets/photos/sunset-friends-1280.webp"><img loading="lazy" src="assets/photos/sunset-friends-640.webp" alt="Friends on the ridge at sunset"><svg><use href="#expand"/></svg></a>
         <a href="assets/photos/chameleon-1280.webp"><img loading="lazy" src="assets/photos/chameleon-640.webp" alt="A chameleon up close"><svg><use href="#expand"/></svg></a>
         <a href="assets/photos/forest-walk-1280.webp"><img loading="lazy" src="assets/photos/forest-walk-640.webp" alt="Walking beneath the canopy"><svg><use href="#expand"/></svg></a>
+      </div>
       </div>
     </section>
     <section class="wrap section faq" id="faq">
@@ -207,18 +249,20 @@
   <footer id="contact">
     <div class="wrap section">
       <div class="eyebrow">Lushoto, Tanzania</div>
-      <h2>Let’s go for a <em>walk.</em></h2>
+      <h2>Connect with <em>Mahanyu Nature Guide</em></h2>
       <div class="actions">
         <a class="pill" href="https://wa.me/255784000483" target="_blank" rel="noopener">WhatsApp Mahanyu <svg><use href="#ne"/></svg></a>
         <a href="mailto:mahanyu113@gmail.com">mahanyu113@gmail.com</a>
       </div>
-      <div class="foot"><span>© <span id="year">2026</span> Mahanyu Nature Guide</span><div>
-        <a href="https://instagram.com/mahanyunatureguide">Instagram</a>
-        <a href="https://tiktok.com/@mahanyunatureguide">TikTok</a>
-        <a href="https://facebook.com/Mahanyumahanyu">Facebook</a>
-      </div><a href="#home">Back to top ↑</a></div>
+      <div class="foot"><span>© <span id="year">2026</span> Mahanyu Nature Guide. All rights reserved.</span><div>
+
+    <a href="https://instagram.com/mahanyunatureguide" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://tiktok.com/@mahanyunatureguide" target="_blank" rel="noopener">TikTok</a>
+    <a href="https://facebook.com/Mahanyumahanyu" target="_blank" rel="noopener">Facebook</a>
+        </div><a href="#home">Back to top ↑</a></div>
     </div>
   </footer>
+  <a aria-label="Chat on WhatsApp" class="float" href="https://wa.me/255784000483?text=Hello%20Mahanyu%21%20I%20would%20like%20to%20ask%20about%20your%20tours." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a10 10 0 1 1 3.5 3.4L2 22Z"/><path fill="currentColor" stroke="none" d="M7.6 6.8q1-1 1.8 0l1 2.4q.2.5-.9 1.5 1.2 2.6 4.1 3.6l1.2-1.4q.4-.3 2.9 1.2.6 2.8-2.8 3-5-.8-8-6.5-.7-2.1.7-3.8Z"/></svg><span>Chat on WhatsApp</span></a>
   <dialog id="trip" aria-labelledby="trip-name">
     <button class="circle close" aria-label="Close"><svg><use href="#close"/></svg></button>
     <img class="trip-photo" alt="">
